@@ -1,0 +1,42 @@
+/* Profile completeness panel styles (cp-* prefix) */
+.cp-root { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #26303e; max-width: 720px; }
+.cp-section { margin-bottom: 20px; }
+.cp-section-title { font-weight: 600; margin-bottom: 8px; }
+
+.cp-progress-wrap { padding: 4px 0; }
+.cp-progress-relative { position: relative; }
+.cp-progress-label { font-size: 12px; color: #fff; padding: 0 6px; }
+.cp-target-marker {
+  position: absolute; top: -6px; bottom: -6px; width: 0;
+  display: flex; flex-direction: column; align-items: center; z-index: 5;
+}
+.cp-target-line { width: 2px; height: 26px; background: #d9536a; display: block; }
+.cp-target-text {
+  font-size: 11px; color: #d9536a; white-space: nowrap;
+  transform: translateX(-50%); margin-top: 2px;
+}
+.cp-gap-note { margin-top: 6px; font-size: 13px; color: #55617a; }
+
+.cp-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cp-stat-card {
+  border: 1px solid #d8dfe9; border-radius: 10px; padding: 12px 16px; background: #f7f9fc;
+}
+.cp-stat-value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cp-stat-label { font-size: 12px; color: #55617a; margin-top: 2px; }
+.cp-stat-trend--up { color: #2e9e5b; font-size: 12px; }
+.cp-stat-trend--down { color: #d9536a; font-size: 12px; }
+
+.cp-chart { height: 240px; width: 100%; }
+
+.cp-bar-cell { display: flex; align-items: center; gap: 8px; min-width: 160px; }
+.cp-bar-track { flex: 1; height: 8px; background: #eceff4; border-radius: 4px; overflow: hidden; }
+.cp-bar-fill { height: 100%; background: linear-gradient(90deg, #5b7ff2, #3d5cd6); border-radius: 4px; }
+.cp-bar-value { font-size: 12px; font-variant-numeric: tabular-nums; width: 40px; text-align: right; }
+
+.cp-unqualified-list { list-style: none; margin: 0; padding: 0; }
+.cp-unqualified-item { border-bottom: 1px solid #eceff4; padding: 10px 4px; }
+.cp-uq-head { display: flex; justify-content: space-between; align-items: center; }
+.cp-uq-link { color: #3d5cd6; text-decoration: none; font-weight: 600; }
+.cp-uq-link:hover { text-decoration: underline; }
+.cp-uq-score { font-weight: 700; color: #d9536a; font-variant-numeric: tabular-nums; }
+.cp-uq-meta { font-size: 12px; color: #55617a; margin-top: 4px; }
