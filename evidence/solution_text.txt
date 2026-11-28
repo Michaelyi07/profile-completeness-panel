@@ -1,0 +1,67 @@
+Delivery — S3-DASH-008: profile completeness panel — charts & below-target list (React + TypeScript + TDesign + echarts)
+
+Repo (public; anonymous fetch re-verified HTTP 200 immediately before submission): https://github.com/Michaelyi07/profile-completeness-panel
+Delivery commit: 4e8b45a (branch main)
+
+1. DELIVERED FILES (all named files are in the repo)
+
+- src/CompletenessPanel.tsx — the panel assembling all five regions (props-driven; interfaces stubbed by mock per order: 接口先用 mock).
+- src/components/ProgressWithTarget.tsx — overall completeness progress bar (TDesign Progress, theme plump) with the 95% target line: absolute-positioned red marker at left:95% over a relative wrapper (TDesign Progress has no target-line prop — 知识卡 §3), plus the gap note (距目标还差 24 个百分点 / 已达到目标线).
+- src/components/ManagerTable.tsx — per-manager table: sortable (TDesign Table sorter + controlled onChange reading data.sorter), completeness column renders an inline bar (flex track + fill) whose width comes from the pure, unit-tested barWidth(); default order = completeness desc.
+- src/charts/FieldGapsChart.tsx — 缺失最多的 5 个字段横向条形图: echarts 6.1.0 thin wrapper (init/setOption/ResizeObserver/dispose, ~40 lines). TDesign has no official chart library (tdesign-chart does not exist on npm — verified 2026-11-28 on both npmjs and npmmirror); echarts is bundled locally at build time with zero runtime outbound traffic, satisfying 不得引入向境外发送数据的第三方 SDK.
+- src/components/StatCards.tsx — 能力卡完成率 & 资料新鲜度 indicator cards with trend arrows (up=green/down=red).
+- src/components/UnqualifiedDrawer.tsx — 「查看未达标企业」drawer (TDesign Drawer, controlled visible): lists enterprises with completeness < 80% (order-verbatim threshold constant UNQUALIFIED_THRESHOLD), each name is an internal link href=/crm/enterprise/{id}/edit (crmEditRoute), onClick preventDefault in the demo (real navigation belongs to the CRM integration).
+- src/types.ts — data contracts + crmEditRoute + UNQUALIFIED_THRESHOLD=80.
+- src/mock.ts — deterministic fictional mock (接口先 mock per order).
+- tests/ — 14 Vitest jsdom tests covering AC-2 (sort), AC-3 (drawer links), target line/gap/stat cards, mock invariants.
+- screenshots/panel.png, screenshots/unqualified_drawer.png — AC-1 evidence (real Chromium via Playwright; panel.png shows the blue progress bar body with the red 95% target marker clearly ON the bar and the gap note; unqualified_drawer.png shows the drawer with overlay, title 未达标企业（完整度 < 80%）, blue links, red percentages).
+- demo/ + index.html — runnable demo (?drawer=1 auto-opens the drawer for the screenshot flow).
+- README.md (run/test/integration points/component map) and VERIFICATION.md (raw command outputs + four documented integration pitfalls).
+
+2. ACCEPTANCE CRITERIA MAPPING (AC -> evidence; verbatim outputs in VERIFICATION.md)
+
+AC-1 "面板与未达标抽屉各有截图，目标线清晰可见" ->
+  screenshots/panel.png: progress bar BODY visible (blue fill, label 当前 71%) with the red target marker + 目标 95% text clearly crossing the bar at 95%; gap note 距目标还差 24 个百分点; all other regions visible (chart/table/cards/button).
+  screenshots/unqualified_drawer.png: drawer open with overlay, title 未达标企业（完整度 < 80%）, five below-threshold enterprises as blue internal links with red percentage and 负责人/缺失字段 meta.
+  Both captured by committed script perf/shots.spec.ts (reproducible: npm run shots).
+
+AC-2 "表格按完整度排序正确（单元测试）" ->
+  tests/sort.test.tsx: pure-function cases (asc/desc/enterpriseCount; barWidth clamps to [0,100]) + rendered-order assertion on the default view: 赵90 → 李82 → 孙74 → 王68 → 陈57 with matching inline bar widths (style width 90%/57%). Controlled sort state (sortBy + direction) is updated via onChange(data.sorter) — both TableSort shapes handled.
+
+AC-3 "抽屉中企业名称链接指向 CRM 编辑页（单元测试）" ->
+  tests/drawer.test.tsx: for every mock enterprise, crm-link-{id} has href=/crm/enterprise/{id}/edit and the enterprise name as text; threshold filter (<80) asserted; the panel button opens the drawer with content (drawer.test + panel.test).
+
+3. DOCUMENTED PITFALLS (real, fixed during this delivery; grep-verifiable in VERIFICATION.md)
+
+1. tdesign-react 1.18.6: Drawer and Table are single components — destructuring `const { Drawer } = Drawer` / `const { PrimaryTable } = Table` yields undefined (runtime "Element type is invalid"); found and fixed.
+2. TDesign styles are NOT auto-imported: without `tdesign-react/es/style/index.css` the Progress bar collapses to invisible and the Drawer renders unstyled overlay-less content — the first screenshot attempt had an invisible progress bar; fixed by importing the stylesheet, then re-captured (both screenshots in this delivery show styled components).
+3. Table onChange receives (data: TableChangeData, context: TableChangeContext) with data.sorter: TableSort | SortInfo[] — both shapes handled in onSortChange.
+4. Progress prop is strokeWidth (not stroke); target line implemented as an external marker because the official component has no such prop.
+5. tdesign-react@^1.19.0 does not exist on the npmjs registry (npmjs latest 1.18.x; 1.19.0 only on a mirror) — pinned ^1.18.0, installed 1.18.6 (exact version recorded in VERIFICATION.md).
+
+4. CONNECTION POINTS (order dependency clause: stub/mock first)
+
+S2-WB: zero global dependencies beyond React 18 + TDesign 1.18.6 + echarts 6.1.0; the panel is mounted standalone in demo. Data interfaces (summary/managers/fieldGaps/stats/unqualified) are typed in src/types.ts and currently fed by src/mock.ts — swap-in for the real API is a props-level change. CRM edit navigation: links carry /crm/enterprise/{id}/edit; the demo preventDefaults clicks (real routing handled by the CRM work order). completeness computation & the 80% threshold semantics come from the order; the threshold is exported as a constant for reuse.
+
+5. VERIFICATION RECORD (real commands, raw outputs, environment)
+
+Env: Windows x64; Node v22.22.2; npm 10.9.7. Dependencies EXACTLY package.json (installed from npm registry 2026-11-28; exact installed versions recorded in VERIFICATION.md). Commands run from the repo root.
+
+$ npx tsc --noEmit
+(no output, exit 0)
+
+$ npx vitest run
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+
+$ npx vite build
+✓ built (dist/; css + js chunks, gzip ok)
+
+$ npx playwright test --config=perf/playwright.config.ts perf/shots.spec.ts
+  ok 1 perf\shots.spec.ts › capture panel + drawer screenshots
+  1 passed
+-> screenshots/panel.png, screenshots/unqualified_drawer.png (committed)
+
+6. BOUNDARIES
+
+只用虚构测试数据（晨曦科技（虚构）、云杉贸易（虚构）等企业名与虚构经理）；无客户名称；无真实 PII（无手机号——联系电话仅为缺失字段统计名）；echarts/tdesign 本地打包运行时零外发；不涉及密钥/配置；本单只做面板前端（数据接口、CRM 路由承接、真实跳转属其他工单）。

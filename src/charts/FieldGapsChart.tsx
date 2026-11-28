@@ -49,7 +49,7 @@ export function FieldGapsChart({ gaps, disabled }: FieldGapsChartProps) {
   }, [gaps, disabled]);
 
   if (disabled) {
-    return <div data-testid="field-gaps-chart-placeholder" className="cp-chart" />;
+    return <div data-testid="field-gaps-chart-fallback" className="cp-chart" />;
   }
   return <div ref={elRef} className="cp-chart" data-testid="field-gaps-chart" />;
 }
