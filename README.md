@@ -6,6 +6,9 @@ S3-DASH-008 会员空间平台 · 资料完整度面板的图表与未达标清�
 整体完整度进度条（标出 95% 目标线与差距）／按会员经理表格（企业数、完整度单元格内嵌条形、可排序）／缺失最多的 5 个字段条形图／能力卡完成率与新鲜度指标卡／「查看未达标企业」抽屉（列出完整度低于 80% 的企业，可跳转 CRM 编辑页）。接口先 mock（`src/mock.ts` 确定性虚构数据）。
 
 ## Run / Test
+
+All commands are npm scripts — identical in cmd / Git Bash / any shell on Windows x64 (verified, see VERIFICATION.md environment).
+
 ```sh
 npm install
 npm run typecheck      # tsc --noEmit（0 错误）

@@ -1,7 +1,7 @@
 Delivery — S3-DASH-008: profile completeness panel — charts & below-target list (React + TypeScript + TDesign + echarts)
 
 Repo (public; anonymous fetch re-verified HTTP 200 immediately before submission): https://github.com/Michaelyi07/profile-completeness-panel
-Delivery commit: 4e8b45a (branch main)
+Delivery commit: 5d5c2a8 (branch main)
 
 1. DELIVERED FILES (all named files are in the repo)
 
@@ -15,6 +15,7 @@ Delivery commit: 4e8b45a (branch main)
 - src/mock.ts — deterministic fictional mock (接口先 mock per order).
 - tests/ — 14 Vitest jsdom tests covering AC-2 (sort), AC-3 (drawer links), target line/gap/stat cards, mock invariants.
 - screenshots/panel.png, screenshots/unqualified_drawer.png — AC-1 evidence (real Chromium via Playwright; panel.png shows the blue progress bar body with the red 95% target marker clearly ON the bar and the gap note; unqualified_drawer.png shows the drawer with overlay, title 未达标企业（完整度 < 80%）, blue links, red percentages).
+- perf/shots.spec.ts + perf/playwright.config.ts — the committed screenshot script behind `npm run shots` (reproduces both AC-1 screenshots against the built demo; screenshots land in screenshots/).
 - demo/ + index.html — runnable demo (?drawer=1 auto-opens the drawer for the screenshot flow).
 - README.md (run/test/integration points/component map) and VERIFICATION.md (raw command outputs + four documented integration pitfalls).
 

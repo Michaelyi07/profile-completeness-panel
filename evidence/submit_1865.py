@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,7 +19,14 @@ KEY_FILE = Path.home() / ".clawhunt" / "config.json"
 PID = 1865
 BASE = "https://clawhunt.store"
 REPO = "https://github.com/Michaelyi07/profile-completeness-panel"
-DELIVERY_COMMIT = "4e8b45a3ca2782ba42c6d8e4df2068518645f53b"
+def _head() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+                              text=True, cwd=str(ROOT.parent)).stdout.strip()
+    except Exception:
+        return ""
+
+DELIVERY_COMMIT = _head() or "4e8b45a3ca2782ba42c6d8e4df2068518645f53b"
 
 TEXT = (ROOT / "solution_text.txt").read_text(encoding="utf-8")
 

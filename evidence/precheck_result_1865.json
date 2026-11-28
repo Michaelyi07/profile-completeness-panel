@@ -1,0 +1,27 @@
+{
+  "ts": "2026-11-28T05:15:24+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution claims the screenshots are reproducible via the committed Playwright script, but the script builds and serves the demo on localhost while the README/test environment uses Windows (cmd), creating a mismatch between the claimed Unix-style shell commands and the actual OS, and the critical target line visibility depends on a custom absolute-positioned marker that is not visually verifiab"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 6,
+        "blocked_by": [
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}
